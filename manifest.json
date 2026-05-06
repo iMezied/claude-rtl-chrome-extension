@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Claude RTL Fix",
+  "short_name": "Claude RTL",
+  "version": "1.0.0",
+  "description": "Fixes mixed Arabic/English (RTL/LTR) text rendering on claude.ai. Punctuation, numbers, and inline code render correctly.",
+  "author": "imezied",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://*.claude.ai/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Claude RTL Fix",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://*.claude.ai/*"
+  ]
+}

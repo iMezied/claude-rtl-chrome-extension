@@ -1,0 +1,88 @@
+/*
+ * Claude RTL Fix — bidi rules.
+ *
+ * Strategy:
+ *   - `unicode-bidi: plaintext` makes the element use the Unicode Bidi Algorithm
+ *     with paragraph direction inferred from the first strong directional char.
+ *     This is the CSS equivalent of dir="auto" for inline-level layout.
+ *   - `text-align: start` aligns to the resolved direction (right for RTL paragraphs,
+ *     left for LTR ones) instead of forcing one side.
+ *   - Code blocks are forced LTR — Arabic chars in code/identifiers would otherwise
+ *     visually scramble token order.
+ *
+ * All rules are scoped to <html data-claude-rtl="on"> so the popup toggle can
+ * disable everything by removing the attribute (no reload needed).
+ */
+
+html[data-claude-rtl="on"] p,
+html[data-claude-rtl="on"] li,
+html[data-claude-rtl="on"] h1,
+html[data-claude-rtl="on"] h2,
+html[data-claude-rtl="on"] h3,
+html[data-claude-rtl="on"] h4,
+html[data-claude-rtl="on"] h5,
+html[data-claude-rtl="on"] h6,
+html[data-claude-rtl="on"] blockquote,
+html[data-claude-rtl="on"] td,
+html[data-claude-rtl="on"] th,
+html[data-claude-rtl="on"] dd,
+html[data-claude-rtl="on"] dt,
+html[data-claude-rtl="on"] figcaption {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Markdown content containers (Tailwind `prose`, Claude's own classes). */
+html[data-claude-rtl="on"] .prose,
+html[data-claude-rtl="on"] [class*="prose"],
+html[data-claude-rtl="on"] [class*="markdown"],
+html[data-claude-rtl="on"] [class*="font-claude-message"],
+html[data-claude-rtl="on"] [class*="font-user-message"],
+html[data-claude-rtl="on"] [data-testid*="message"] {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* The composer / input area — fixes the user's typing experience too. */
+html[data-claude-rtl="on"] [contenteditable="true"],
+html[data-claude-rtl="on"] textarea,
+html[data-claude-rtl="on"] .ProseMirror,
+html[data-claude-rtl="on"] .ProseMirror p {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/*
+ * Code must stay strictly LTR. `unicode-bidi: isolate` prevents surrounding
+ * Arabic context from leaking into the code block's bidi resolution.
+ */
+html[data-claude-rtl="on"] code,
+html[data-claude-rtl="on"] pre,
+html[data-claude-rtl="on"] pre *,
+html[data-claude-rtl="on"] kbd,
+html[data-claude-rtl="on"] samp,
+html[data-claude-rtl="on"] tt,
+html[data-claude-rtl="on"] [class*="code-block"],
+html[data-claude-rtl="on"] [class*="codeBlock"],
+html[data-claude-rtl="on"] [class*="hljs"],
+html[data-claude-rtl="on"] [class*="shiki"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+
+/* Lists: bullets/numbers should sit on the side matching paragraph direction. */
+html[data-claude-rtl="on"] ul,
+html[data-claude-rtl="on"] ol {
+  unicode-bidi: plaintext;
+}
+
+/*
+ * When an element is dir="rtl" (resolved by browser via dir="auto"),
+ * give list markers a little breathing room on the right.
+ */
+html[data-claude-rtl="on"] [dir="rtl"] ul,
+html[data-claude-rtl="on"] [dir="rtl"] ol {
+  padding-right: 1.5em;
+  padding-left: 0;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Claude RTL Fix</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #1a1a1a;
+      line-height: 1.55;
+    }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .subtitle { color: #666; margin-top: 0; font-size: 14px; }
+    h2 { font-size: 18px; margin-top: 28px; }
+    code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .muted { color: #666; font-size: 13px; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy — Claude RTL Fix</h1>
+  <p class="subtitle">Last updated: 2026-05-06</p>
+
+  <p>
+    <strong>Claude RTL Fix</strong> is a Chrome extension that improves the
+    rendering of mixed Arabic / English (RTL / LTR) text on
+    <code>claude.ai</code>. This page describes what the extension does and
+    does not do with your data.
+  </p>
+
+  <h2>Data we collect</h2>
+  <p><strong>None.</strong> The extension does not collect, transmit, or share
+  any personal data, browsing history, message content, or analytics.</p>
+
+  <h2>Data we store locally</h2>
+  <p>The extension uses Chrome's <code>storage.sync</code> API to remember a
+  single setting — whether the RTL fix is enabled or disabled. This setting is
+  a boolean value stored in your own Chrome profile and synced across your
+  signed-in Chrome instances by Google. The extension's authors have no access
+  to it.</p>
+
+  <h2>Site access</h2>
+  <p>The extension runs only on pages under <code>claude.ai</code>. On those
+  pages it reads and modifies the DOM in order to apply CSS rules and the
+  <code>dir="auto"</code> HTML attribute to text-bearing elements. It does not
+  read message content for any other purpose, and does not transmit anything
+  off your machine.</p>
+
+  <h2>Network requests</h2>
+  <p>The extension makes no network requests of its own. It does not contact
+  any server, including the developer's.</p>
+
+  <h2>Third parties</h2>
+  <p>No data is shared with any third party. No third-party libraries or
+  trackers are bundled.</p>
+
+  <h2>Permissions justification</h2>
+  <ul>
+    <li><strong><code>storage</code></strong> — to remember your enabled /
+    disabled preference between sessions.</li>
+    <li><strong>Host access to <code>claude.ai</code></strong> — required to
+    apply the bidirectional-text fixes to the page DOM. The extension is
+    inactive on every other site.</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be published at the same
+  URL and the "last updated" date above will be revised.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Open an issue on the project's source repository, or contact
+  the developer at the email listed on the Chrome Web Store listing.</p>
+
+  <p class="muted">This extension is an independent project and is not
+  affiliated with, endorsed by, or sponsored by Anthropic.</p>
+</body>
+</html>

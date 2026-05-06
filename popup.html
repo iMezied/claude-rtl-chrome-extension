@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Claude RTL Fix</title>
+  </head>
+  <body>
+    <header>
+      <h1>Claude RTL Fix</h1>
+      <p class="subtitle">Mixed Arabic / English rendering on claude.ai</p>
+    </header>
+
+    <label class="toggle-row">
+      <span class="toggle-label">Enabled</span>
+      <span class="switch">
+        <input type="checkbox" id="toggle" />
+        <span class="slider"></span>
+      </span>
+    </label>
+
+    <p class="status" id="status">Loading…</p>
+
+    <footer>
+      <p class="hint">
+        Refresh the Claude tab if a change doesn't take effect immediately.
+      </p>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
